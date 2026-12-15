@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Name — Scholarship Portfolio</title>
+  <style>
+    :root {
+      --text: #1a1a1a;
+      --muted: #555;
+      --border: #e0e0e0;
+      --accent: #0b3d6b;
+      --bg-soft: #f7f9fc;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.7;
+      color: var(--text);
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+      background: #fff;
+    }
+
+    /* ---------- HEADER / HOOK ---------- */
+    .portfolio-header {
+      text-align: center;
+      border-bottom: 3px solid var(--accent);
+      padding-bottom: 28px;
+      margin-bottom: 40px;
+    }
+
+    .portfolio-header h1 {
+      font-size: 2.1rem;
+      color: var(--accent);
+      letter-spacing: 0.3px;
+      margin: 0 0 10px;
+      line-height: 1.25;
+    }
+
+    .portfolio-header .hook {
+      font-size: 1.1rem;
+      color: var(--muted);
+      font-style: italic;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* ---------- SUMMARY ---------- */
+    .summary-section {
+      background: var(--bg-soft);
+      border-left: 5px solid var(--accent);
+      padding: 24px 28px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 52px;
+    }
+
+    .summary-section h2 {
+      font-size: 1.2rem;
+      color: var(--accent);
+      margin: 0 0 10px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+    }
+
+    .summary-section p {
+      margin: 0;
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    /* ---------- PHOTO GRID ---------- */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 36px;
+    }
+
+    .photo-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .photo-card .image-wrap {
+      background: #fafafa;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      min-height: 260px;
+    }
+
+    .photo-card img {
+      /* THIS IS THE KEY FIX: full image, no cropping */
+      width: 100%;
+      height: auto;
+      max-height: 420px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .photo-card figcaption {
+      padding: 16px 18px 18px;
+      border-top: 1px solid var(--border);
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .photo-card figcaption strong {
+      display: block;
+      color: var(--text);
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    /* ---------- FOOTER NOTE ---------- */
+    .portfolio-footer {
+      margin-top: 60px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.85rem;
+      color: #888;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== 1. PROFESSIONAL TITLE & HOOK ========== -->
+  <header class="portfolio-header">
+    <h1>Your Full Name — Scholarship Portfolio</h1>
+    <p class="hook">
+      A concise, evidence-based record of my academic journey, professional growth, and commitment to [your field / development goal].
+    </p>
+  </header>
+
+  <!-- ========== 2. SUMMARY OF YOU ========== -->
+  <section class="summary-section">
+    <h2>Professional Summary</h2>
+    <p>
+      Write 3–4 strong sentences here. Start with who you are and what you study or do.
+      Then state your core strength or achievement with a concrete detail.
+      Finally, connect it to why you are applying for this scholarship and what you aim to contribute.
+      Example: “I am a [degree] student in [field] at [university], ranked in the top [X]% of my cohort.
+      My work focuses on [specific problem], where I have [achievement / project / result].
+      I am applying to [scholarship] to deepen my expertise in [area] and later apply it to [community / country].”
+    </p>
+  </section>
+
+  <!-- ========== 3. PHOTO EVIDENCE WITH DESCRIPTIONS ========== -->
+  <main class="photo-grid">
+
+    <!-- PHOTO 1 -->
+    <figure class="photo-card">
+      <div class="image-wrap">
+        <img src="images/photo1.jpg"
+             alt="Description of photo 1 for accessibility and professionalism">
+      </div>
+      <figcaption>
+        <strong>Photo 1 Title</strong>
+        Short description here. Explain what this photo shows, why it matters, and what it proves about your skills, experience, or recognition. Keep it to 1–2 sentences.
+      </figcaption>
+    </figure>
+
+    <!-- PHOTO 2 -->
+    <figure class="photo-card">
+      <div class="image-wrap">
+        <img src="images/photo2.jpg"
+             alt="Description of photo 2">
+      </div>
+      <figcaption>
+        <strong>Photo 2 Title</strong>
+        Short description here. For example: “Certificate of completion for [program], awarded by [institution], demonstrating my training in [skill].”
+      </figcaption>
+    </figure>
+
+    <!-- PHOTO 3 -->
+    <figure class="photo-card">
+      <div class="image-wrap">
+        <img src="images/photo3.jpg"
+             alt="Description of photo 3">
+      </div>
+      <figcaption>
+        <strong>Photo 3 Title</strong>
+        Short description here. Explain the context: where, when, and what role you played.
+      </figcaption>
+    </figure>
+
+    <!-- ADD MORE <figure> BLOCKS HERE, COPYING THE PATTERN ABOVE -->
+
+  </main>
+
+  <!-- ========== 4. SMALL FOOTER ========== -->
+  <footer class="portfolio-footer">
+    Prepared for international scholarship applications · [Your Name] · [Year]
+  </footer>
+
+</body>
+</html>
