@@ -3,205 +3,574 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Your Name — Scholarship Portfolio</title>
+  <title>Welcome to Zedagim Tesfaye Tantu — Personal Profile & Scholarship Portfolio</title>
   <style>
     :root {
-      --text: #1a1a1a;
-      --muted: #555;
-      --border: #e0e0e0;
-      --accent: #0b3d6b;
-      --bg-soft: #f7f9fc;
+      --bg-dark: #060b19;
+      --text-light: #f4f7fb;
+      --text-muted: #c7d2e5;
+      --card-bg: rgba(12, 20, 38, 0.86);
+      --border-glass: rgba(255, 255, 255, 0.16);
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
-      font-family: Georgia, "Times New Roman", serif;
-      line-height: 1.7;
-      color: var(--text);
+      font-family: "Segoe UI", Georgia, "Times New Roman", serif;
+      color: var(--text-light);
+      line-height: 1.65;
+      min-height: 100vh;
+      background: var(--bg-dark);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* ===== ANIMATED DIM-LIGHT AMBIENT BACKGROUND ===== */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background: linear-gradient(135deg, #050916 0%, #0d1b3e 28%, #1b1240 55%, #072a2e 82%, #050916 100%);
+      background-size: 400% 400%;
+      animation: dimLightShift 18s ease infinite;
+    }
+
+    .ambient-glow {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(0, 180, 216, 0.22), transparent 38%),
+        radial-gradient(circle at 85% 15%, rgba(168, 85, 247, 0.22), transparent 40%),
+        radial-gradient(circle at 50% 80%, rgba(16, 185, 129, 0.18), transparent 42%),
+        radial-gradient(circle at 20% 85%, rgba(245, 158, 11, 0.16), transparent 35%);
+      animation: glowPulse 12s ease-in-out infinite alternate;
+    }
+
+    @keyframes dimLightShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes glowPulse {
+      0% { opacity: 0.75; transform: scale(1); }
+      100% { opacity: 1; transform: scale(1.06); }
+    }
+
+    /* ===== MAIN CONTAINER ===== */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 44px 22px 90px;
+    }
+
+    /* ===== TOP WELCOME BANNER ===== */
+    .hero-banner {
+      background: linear-gradient(145deg, rgba(15, 28, 58, 0.88), rgba(28, 18, 64, 0.86));
+      border: 1px solid var(--border-glass);
+      border-radius: 24px;
+      padding: 42px 30px 36px;
+      text-align: center;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45), inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+      margin-bottom: 34px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-banner::before {
+      content: "";
+      position: absolute;
+      top: -40%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 70%;
+      height: 120px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.35), transparent 70%);
+      filter: blur(24px);
+      pointer-events: none;
+    }
+
+    .welcome-tag {
+      display: inline-block;
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0284c7, #7c3aed, #059669);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      box-shadow: 0 0 22px rgba(124, 58, 237, 0.55);
+    }
+
+    .hero-banner h1 {
+      font-size: clamp(1.85rem, 4vw, 2.9rem);
+      line-height: 1.2;
+      color: #ffffff;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.6);
+    }
+
+    .hero-banner h2 {
+      font-size: clamp(1.02rem, 2vw, 1.32rem);
+      font-weight: 500;
+      color: #7dd3fc;
+      margin-bottom: 18px;
+      letter-spacing: 0.4px;
+    }
+
+    .hook-line {
       max-width: 880px;
       margin: 0 auto;
-      padding: 48px 24px 80px;
-      background: #fff;
-    }
-
-    /* ---------- HEADER / HOOK ---------- */
-    .portfolio-header {
-      text-align: center;
-      border-bottom: 3px solid var(--accent);
-      padding-bottom: 28px;
-      margin-bottom: 40px;
-    }
-
-    .portfolio-header h1 {
-      font-size: 2.1rem;
-      color: var(--accent);
-      letter-spacing: 0.3px;
-      margin: 0 0 10px;
-      line-height: 1.25;
-    }
-
-    .portfolio-header .hook {
-      font-size: 1.1rem;
-      color: var(--muted);
+      font-size: 1.06rem;
+      color: var(--text-muted);
       font-style: italic;
-      max-width: 680px;
-      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.06);
+      border-left: 4px solid #38bdf8;
+      border-right: 4px solid #a855f7;
+      padding: 14px 20px;
+      border-radius: 12px;
     }
 
-    /* ---------- SUMMARY ---------- */
-    .summary-section {
-      background: var(--bg-soft);
-      border-left: 5px solid var(--accent);
-      padding: 24px 28px;
-      border-radius: 0 8px 8px 0;
-      margin-bottom: 52px;
+    /* ===== PROFESSIONAL SUMMARY BOX ===== */
+    .summary-card {
+      background: linear-gradient(135deg, rgba(11, 36, 71, 0.88), rgba(24, 20, 54, 0.88));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 20px;
+      padding: 30px;
+      margin-bottom: 34px;
+      box-shadow: 0 14px 44px rgba(0, 0, 0, 0.38);
+      position: relative;
     }
 
-    .summary-section h2 {
-      font-size: 1.2rem;
-      color: var(--accent);
-      margin: 0 0 10px;
+    .summary-card h3 {
+      font-size: 1.25rem;
       text-transform: uppercase;
-      letter-spacing: 1.5px;
+      letter-spacing: 1.6px;
+      color: #38bdf8;
+      margin-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      padding-bottom: 8px;
     }
 
-    .summary-section p {
-      margin: 0;
-      font-size: 1rem;
-      color: var(--text);
+    .summary-card p {
+      font-size: 1.03rem;
+      color: #e8eef8;
+      text-align: justify;
     }
 
-    /* ---------- PHOTO GRID ---------- */
-    .photo-grid {
+    /* ===== IMPACT METRICS ===== */
+    .impact-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 36px;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 16px;
+      margin: 24px 0 12px;
     }
 
-    .photo-card {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-      background: #fff;
-      display: flex;
-      flex-direction: column;
+    .metric-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 14px 16px;
+      text-align: center;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
     }
 
-    .photo-card .image-wrap {
-      background: #fafafa;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px;
-      min-height: 260px;
-    }
-
-    .photo-card img {
-      /* THIS IS THE KEY FIX: full image, no cropping */
-      width: 100%;
-      height: auto;
-      max-height: 420px;
-      object-fit: contain;
+    .metric-box strong {
       display: block;
-    }
-
-    .photo-card figcaption {
-      padding: 16px 18px 18px;
-      border-top: 1px solid var(--border);
-      font-size: 0.95rem;
-      color: var(--muted);
-      line-height: 1.6;
-    }
-
-    .photo-card figcaption strong {
-      display: block;
-      color: var(--text);
-      font-size: 1rem;
+      font-size: 1.35rem;
+      color: #fbbf24;
       margin-bottom: 4px;
     }
 
-    /* ---------- FOOTER NOTE ---------- */
-    .portfolio-footer {
-      margin-top: 60px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
+    .metric-box span {
+      font-size: 0.86rem;
+      color: #cbd5e1;
+    }
+
+    /* ===== SECTION TITLE ===== */
+    .section-heading {
       text-align: center;
-      font-size: 0.85rem;
-      color: #888;
+      font-size: 1.45rem;
+      color: #ffffff;
+      margin: 42px 0 24px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+    }
+
+    .section-heading span {
+      background: linear-gradient(90deg, #38bdf8, #c084fc, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* ===== PHOTO GRID — EQUAL SIZE, BOX INSIDE BOX ===== */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+    }
+
+    .photo-card {
+      background: var(--card-bg);
+      border-radius: var(--radius, 18px);
+      padding: 14px;
+      border: 2px solid var(--accent, #38bdf8);
+      box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.45),
+        0 0 18px var(--glow, rgba(56, 189, 248, 0.25));
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-4px);
+      box-shadow:
+        0 18px 44px rgba(0, 0, 0, 0.55),
+        0 0 26px var(--glow, rgba(56, 189, 248, 0.45));
+    }
+
+    /* Top decorative shape ribbon unique per card */
+    .card-ribbon {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      border-radius: var(--ribbon-radius, 10px);
+      background: var(--ribbon-bg, linear-gradient(90deg, #0ea5e9, #6366f1));
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+
+    /* Inner box inside the photo card (box-inside-box) */
+    .inner-frame {
+      background: #ffffff;
+      border: 3px solid rgba(15, 23, 42, 0.16);
+      border-radius: 12px;
+      padding: 10px;
+      height: 340px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 0 12px rgba(0, 0, 0, 0.08);
+      position: relative;
+    }
+
+    .inner-frame::after {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1px dashed rgba(15, 23, 42, 0.15);
+      border-radius: 8px;
+      pointer-events: none;
+    }
+
+    /* NO CROP / FULL PHOTO VISIBILITY */
+    .inner-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      display: block;
+      border-radius: 6px;
+    }
+
+    /* Caption / Footer area under photo */
+    .photo-caption {
+      margin-top: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border-left: 4px solid var(--accent, #38bdf8);
+      border-radius: 8px;
+      padding: 12px 14px;
+      flex-grow: 1;
+    }
+
+    .photo-caption strong {
+      display: block;
+      font-size: 1.02rem;
+      color: #ffffff;
+      margin-bottom: 5px;
+    }
+
+    .photo-caption p {
+      font-size: 0.92rem;
+      color: #d6e0f0;
+      line-height: 1.55;
+    }
+
+    /* ===== 13 DIFFERENT CARD SHAPES & COLORS ===== */
+    .p1  { --accent: #38bdf8; --glow: rgba(56,189,248,0.38); --radius: 18px; --ribbon-bg: linear-gradient(90deg,#0284c7,#38bdf8); --ribbon-radius: 10px; }
+    .p2  { --accent: #a855f7; --glow: rgba(168,85,247,0.38); --radius: 24px 8px 24px 8px; --ribbon-bg: linear-gradient(90deg,#7e22ce,#c084fc); --ribbon-radius: 0 14px 0 14px; }
+    .p3  { --accent: #10b981; --glow: rgba(16,185,129,0.38); --radius: 8px 22px 8px 22px; --ribbon-bg: linear-gradient(90deg,#047857,#34d399); --ribbon-radius: 14px 0 14px 0; }
+    .p4  { --accent: #f59e0b; --glow: rgba(245,158,11,0.38); --radius: 20px; --ribbon-bg: linear-gradient(90deg,#b45309,#fbbf24); --ribbon-radius: 999px; }
+    .p5  { --accent: #ef4444; --glow: rgba(239,68,68,0.38); --radius: 6px 18px 18px 18px; --ribbon-bg: linear-gradient(90deg,#b91c1c,#f87171); --ribbon-radius: 12px 12px 12px 0; }
+    .p6  { --accent: #06b6d4; --glow: rgba(6,182,212,0.38); --radius: 22px 22px 8px 8px; --ribbon-bg: linear-gradient(90deg,#0e7490,#22d3ee); --ribbon-radius: 8px 8px 18px 18px; }
+    .p7  { --accent: #8b5cf6; --glow: rgba(139,92,246,0.38); --radius: 14px 30px 14px 14px; --ribbon-bg: linear-gradient(90deg,#5b21b6,#a78bfa); --ribbon-radius: 18px 4px 18px 4px; }
+    .p8  { --accent: #84cc16; --glow: rgba(132,204,22,0.38); --radius: 12px; --ribbon-bg: linear-gradient(90deg,#3f6212,#a3e635); --ribbon-radius: 10px 24px 10px 24px; }
+    .p9  { --accent: #ec4899; --glow: rgba(236,72,153,0.38); --radius: 26px 10px 26px 10px; --ribbon-bg: linear-gradient(90deg,#9d174d,#f472b6); --ribbon-radius: 999px 999px 0 0; }
+    .p10 { --accent: #f97316; --glow: rgba(249,115,22,0.38); --radius: 10px 24px 24px 24px; --ribbon-bg: linear-gradient(90deg,#c2410c,#fb923c); --ribbon-radius: 0 18px 18px 18px; }
+    .p11 { --accent: #14b8a6; --glow: rgba(20,184,166,0.38); --radius: 18px 18px 28px 28px; --ribbon-bg: linear-gradient(90deg,#115e59,#2dd4bf); --ribbon-radius: 18px 18px 0 0; }
+    .p12 { --accent: #eab308; --glow: rgba(234,179,8,0.38); --radius: 28px 6px 28px 6px; --ribbon-bg: linear-gradient(90deg,#854d0e,#facc15); --ribbon-radius: 12px 28px 12px 28px; }
+    .p13 { --accent: #6366f1; --glow: rgba(99,102,241,0.38); --radius: 16px; --ribbon-bg: linear-gradient(90deg,#3730a3,#818cf8); --ribbon-radius: 20px 0 20px 0; }
+
+    /* ===== FOOTER ===== */
+    .portfolio-footer {
+      margin-top: 54px;
+      background: rgba(8, 15, 32, 0.88);
+      border: 1px solid var(--border-glass);
+      border-radius: 18px;
+      padding: 24px 26px;
+      text-align: center;
+      font-size: 0.92rem;
+      color: #cbd5e1;
+    }
+
+    .portfolio-footer p + p {
+      margin-top: 8px;
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 26px 14px 60px; }
+      .inner-frame { height: 280px; }
+      .summary-card { padding: 20px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- ========== 1. PROFESSIONAL TITLE & HOOK ========== -->
-  <header class="portfolio-header">
-    <h1>Your Full Name — Scholarship Portfolio</h1>
-    <p class="hook">
-      A concise, evidence-based record of my academic journey, professional growth, and commitment to [your field / development goal].
-    </p>
-  </header>
+  <!-- Animated Dim-Light Background -->
+  <div class="ambient-bg"></div>
+  <div class="ambient-glow"></div>
 
-  <!-- ========== 2. SUMMARY OF YOU ========== -->
-  <section class="summary-section">
-    <h2>Professional Summary</h2>
-    <p>
-      Write 3–4 strong sentences here. Start with who you are and what you study or do.
-      Then state your core strength or achievement with a concrete detail.
-      Finally, connect it to why you are applying for this scholarship and what you aim to contribute.
-      Example: “I am a [degree] student in [field] at [university], ranked in the top [X]% of my cohort.
-      My work focuses on [specific problem], where I have [achievement / project / result].
-      I am applying to [scholarship] to deepen my expertise in [area] and later apply it to [community / country].”
-    </p>
-  </section>
+  <div class="container">
 
-  <!-- ========== 3. PHOTO EVIDENCE WITH DESCRIPTIONS ========== -->
-  <main class="photo-grid">
+    <!-- ===== SECTION 1: WELCOME HOOK & TITLE ===== -->
+    <header class="hero-banner">
+      <div class="welcome-tag">International Scholarship &amp; Leadership Portfolio</div>
+      <h1>Welcome to Zedagim Tesfaye Tantu</h1>
+      <h2>Personal Profile Home Page · Water Resource &amp; Irrigation Engineer · Author · Humanitarian Interviewing Specialist</h2>
+      <p class="hook-line">
+        “Engineering resilient water solutions, uncovering root causes through structured international interviewing, and protecting vulnerable communities from climate shocks and irregular migration.”
+      </p>
+    </header>
 
-    <!-- PHOTO 1 -->
-    <figure class="photo-card">
-      <div class="image-wrap">
-        <img src="images/photo1.jpg"
-             alt="Description of photo 1 for accessibility and professionalism">
+    <!-- ===== SECTION 2: PROFESSIONAL SUMMARY ===== -->
+    <section class="summary-card">
+      <h3>Professional Summary</h3>
+      <p>
+        I am <strong>Engr. Zedagim Tesfaye Tantu</strong>, a Water Resource and Irrigation Engineering graduate from Jigjiga University with an academic achievement of <strong>3.87 GPA</strong>. Using British professional interviewing techniques—including open, probing, and closed questioning under the PEACE framework—I conducted structured interviews with over <strong>200+ students</strong> and contributed to humanitarian and awareness initiatives that safeguarded <strong>500+ potential victims</strong> of irregular migration. I have engaged intensively with multi-sector stakeholders from the <strong>United Kingdom, Uganda, Kenya, South Africa, and Ethiopia</strong>, strengthening my cross-cultural work ethic, interpersonal communication, and public speaking on current and future education. My field experience taught me that Africa’s challenges are interconnected across climate, water, food, and environment—requiring systems thinkers rather than isolated domain specialists. Currently, I am independently building a non-commercial drought and flood mapping solution for Ethiopia using <strong>Google Earth Engine and Python</strong> for research purposes, with a future plan to integrate <strong>R, Power BI, and Machine Learning</strong> to predict future hazards and deliver early-warning systems.
+      </p>
+
+      <div class="impact-grid">
+        <div class="metric-box">
+          <strong>3.87 GPA</strong>
+          <span>Water Resource &amp; Irrigation Engineering</span>
+        </div>
+        <div class="metric-box">
+          <strong>200+</strong>
+          <span>Structured Professional Interviews</span>
+        </div>
+        <div class="metric-box">
+          <strong>500+</strong>
+          <span>Potential Victims Safeguarded / Reached</span>
+        </div>
+        <div class="metric-box">
+          <strong>5+ Nations</strong>
+          <span>Cross-Cultural Stakeholder Engagement</span>
+        </div>
       </div>
-      <figcaption>
-        <strong>Photo 1 Title</strong>
-        Short description here. Explain what this photo shows, why it matters, and what it proves about your skills, experience, or recognition. Keep it to 1–2 sentences.
-      </figcaption>
-    </figure>
+    </section>
 
-    <!-- PHOTO 2 -->
-    <figure class="photo-card">
-      <div class="image-wrap">
-        <img src="images/photo2.jpg"
-             alt="Description of photo 2">
-      </div>
-      <figcaption>
-        <strong>Photo 2 Title</strong>
-        Short description here. For example: “Certificate of completion for [program], awarded by [institution], demonstrating my training in [skill].”
-      </figcaption>
-    </figure>
+    <!-- ===== SECTION 3: PHOTO EVIDENCE GALLERY (P1–P13) ===== -->
+    <h2 class="section-heading">Verified <span>Impact, Certifications &amp; Field Evidence</span></h2>
 
-    <!-- PHOTO 3 -->
-    <figure class="photo-card">
-      <div class="image-wrap">
-        <img src="images/photo3.jpg"
-             alt="Description of photo 3">
-      </div>
-      <figcaption>
-        <strong>Photo 3 Title</strong>
-        Short description here. Explain the context: where, when, and what role you played.
-      </figcaption>
-    </figure>
+    <main class="photo-grid">
 
-    <!-- ADD MORE <figure> BLOCKS HERE, COPYING THE PATTERN ABOVE -->
+      <!-- P1 -->
+      <figure class="photo-card p1">
+        <div class="card-ribbon"><span>P1 · International Certification</span><span>UK–Ethiopia</span></div>
+        <div class="inner-frame">
+          <img src="images/P1.jpg" alt="Formal certificate presentation for British Embassy and Home Office International Operations Debrief and Empathy Interview Training">
+        </div>
+        <figcaption class="photo-caption">
+          <strong>Official UK–Ethiopia Debrief &amp; Interview Certification</strong>
+          <p>Formal handover of the certificate upon successfully completing the British Embassy Addis Ababa / UK Home Office International Operations professional interviewing programme. The photo documents international trainer-applicant recognition and cross-cultural professional mentorship.</p>
+        </figcaption>
+      </figure>
 
-  </main>
+      <!-- P2 -->
+      <figure class="photo-card p2">
+        <div class="card-ribbon"><span>P2 · Commemorative Recognition</span><span>Cross-Cultural Team</span></div>
+        <div class="inner-frame">
+          <img src="images/P2.jpg" alt="Commemorative photo with British international trainers after completing Debrief and Empathy Interview Training">
+        </div>
+        <figcaption class="photo-caption">
+          <strong>Cross-Cultural Professional Recognition</strong>
+          <p>Commemorative frame following the certification ceremony with UK Home Office / British Embassy international trainers. The individuals pictured alongside the applicant are British international training facilitators; their presence documents international standards verification and cross-border collaborative learning.</p>
+        </figcaption>
+      </figure>
 
-  <!-- ========== 4. SMALL FOOTER ========== -->
-  <footer class="portfolio-footer">
-    Prepared for international scholarship applications · [Your Name] · [Year]
-  </footer>
+      <!-- P3 -->
+      <figure class="photo-card p3">
+        <div class="card-ribbon"><span>P3 · Practical Simulation</span><span>Kenya Regional Training</span></div>
+        <div class="inner-frame">
+          <img src="images/P3.jpg" alt="Practical victim interview simulation training in Kenya with international instructors">
+        </div>
+        <figcaption class="photo-caption">
+          <strong>Regional Practical Victim Interview Milestone (Kenya Training)</strong>
+          <p>Interactive practical assessment during the regional training in Kenya, focusing on empathy-based victim interviewing, scenario handling, and real-time debriefing with international instructors.</p>
+        </figcaption>
+      </figure>
+
+      <!-- P4 -->
+      <figure class="photo-card p4">
+        <div class="card-ribbon"><span>P4 · Competency Award</span><span>Practical Mastery</span></div>
+        <div class="inner-frame">
+          <img src="images/P4.jpg" alt="Receiving practical completion certificate in Debrief and Empathy Interview Training">
+        </div>
+        <figcaption class="photo-caption">
+          <strong>Certification of Practical Interview Competency</strong>
+          <p>Follow-up recognition upon completing live simulation exercises in professional interviewing. This milestone confirmed the applicant’s ability to apply structured questioning techniques under realistic humanitarian and investigative conditions.</p>
+        </figcaption>
+      </figure>
+
+      <!-- P5 -->
+      <figure class="photo-card p5">
+        <div class="card-ribbon"><span>P5 · Official Certificate</span><span>March 2025</span></div>
+        <div class="inner-frame">
+          <img src="images/P5.jpg" alt="Official UK Home Office International Operations and British Embassy Addis Ababa certificate awarded to Zedagim Tesfaye Tantu">
+        </div>
+        <figcaption class="photo-caption">
+          <strong>UK Home Office &amp; British Embassy Official Certificate</strong>
+          <p>Certifies that Zedagim Tesfaye Tantu completed the “Debrief and Empathy Interview Training” from 11–13 March 2025 under Home Office International Operations, signed by Susan O’Brien. Verified credential in structured, trauma-aware interviewing.</p>
+        </figcaption>
+      </figure>
+
+      <!-- P6 -->
+      <figure class="photo-card p6">
+        <div class="card-ribbon"><span>P6 · Investigative Framework</span><span>5W1H Technique</span></div>
+        <div class="inner-frame">
+          <img src="images/P6.jpg" alt="Training slide on Professional Interviewing Techniques covering Who, What, Where, When, Why, and How">
+        </div>
+        <figcaption class="photo-caption">
+          <strong>Professional Interviewing Techniques (5W1H &amp; Cue Listening)</strong>
+          <p>Training module mastering the Who, What, Where, When, Why, and How framework: listening for subtle cues, following evidence threads, adapting questions in real time, and maintaining strict objective alignment.</p>
+        </figcaption>
+      </figure>
+
+      <!-- P7 -->
+      <figure class="photo-card p7">
+        <div class="card-ribbon"><span>P7 · PEACE Model</span><span>Funnel Effect</span></div>
+        <div class="inner-frame">
+          <img src="images/P7.jpg" alt="Training slide showing the PEACE model of interviewing and the Funnel Effect from open to probing to closed questions">
+        </div>
+        <figcaption class="photo-caption">
+          <strong>The PEACE Model &amp; The Funnel Effect</strong>
+          <p>Advanced methodology covering Preparation/Planning, Engage &amp; Explain, Account, Clarification/Challenge/Closure, and Evaluation—moving systematically from open to probing to closed questions to uncover root causes rather than surface symptoms.</p>
+        </figcaption>
+      </figure>
+
+      <!-- P8 -->
+      <figure class="photo-card p8">
+        <div class="card-ribbon"><span>P8 · Field Facilitation</span><span>Jigjiga, Somali Region</span></div>
+        <div class="inner-frame">
+          <img src="images/P8.jpg" alt="Zedagim Tesfaye Tantu facilitating an awareness session on illegal migration risks with local stakeholders in Jigjiga">
+        </div>
+        <figcaption class="photo-caption">
+          <strong>Capacity Building &amp; Awareness Facilitation</strong>
+          <p>Delivering a structured awareness and interviewing workshop in Jigjiga for government stakeholders, uniformed officers, and community representatives on identifying and preventing the dangers of illegal migration.</p>
+        </figcaption>
+      </figure>
+
+      <!-- P9 -->
+      <figure class="photo-card p9">
+        <div class="card-ribbon"><span>P9 · Stakeholder Coalition</span><span>Anti-Trafficking Campaign</span></div>
+        <div class="inner-frame">
+          <img src="images/P9.jpg" alt="Multi-stakeholder group photo in the Somali region raising awareness against illegal migration">
+        </div>
+        <figcaption class="photo-caption">
+          <strong>Multi-Stakeholder Awareness Campaign Against Illegal Migration</strong>
+          <p>Joint field campaign in the Somali region uniting government officials, security personnel, religious and community leaders, and youth advocates—translating policy dialogue into community-level protection for vulnerable populations.</p>
+        </figcaption>
+      </figure>
+
+      <!-- P10 -->
+      <figure class="photo-card p10">
+        <div class="card-ribbon"><span>P10 · Author Launch</span><span>Public Speaking &amp; Distribution</span></div>
+        <div class="inner-frame">
+          <img src="images/P10.jpg" alt="Public book launch and distribution ceremony for the Amharic non-fiction book by Zedagim Tesfaye Tantu">
+        </div>
+        <figcaption class="photo-caption">
+          <strong>Public Launch of Non-Fiction Book &amp; Community Dialogue</strong>
+          <p>Presenting and distributing the published Amharic edition at a regional awareness ceremony. The event combined public speaking, youth education, and community dialogue on resilience and irregular migration.</p>
+        </figcaption>
+      </figure>
+
+      <!-- P11 -->
+      <figure class="photo-card p11">
+        <div class="card-ribbon"><span>P11 · Published Work</span><span>Amharic Non-Fiction Edition</span></div>
+        <div class="inner-frame">
+          <img src="images/P11.jpg" alt="Book cover spread of the Amharic non-fiction book authored by Engr. Zedagim Tesfaye Tantu">
+        </div>
+        <figcaption class="photo-caption">
+          <strong>Published Non-Fiction Book (Amharic Edition)</strong>
+          <p>Full cover spread of the independently authored and published Amharic non-fiction book by Engr. Zedagim Tesfaye Tantu (2016 E.C. / 2023–2024). The work educates young people and families on the realities of irregular migration and strategic life choices.</p>
+        </figcaption>
+      </figure>
+
+      <!-- P12 -->
+      <figure class="photo-card p12">
+        <div class="card-ribbon"><span>P12 · Kaizen &amp; Entrepreneurship</span><span>September 2025</span></div>
+        <div class="inner-frame">
+          <img src="images/P12.jpg" alt="Certificate of Completion in Japanese Kaizen Lean Management and Entrepreneurship awarded to Zedagim Tesfaye Tantu">
+        </div>
+        <figcaption class="photo-caption">
+          <strong>Japanese Kaizen Lean Management &amp; Entrepreneurship Certificate</strong>
+          <p>Completed a 2-week intensive programme at Jigjiga Universal Medical and Businesses College (September 2025) in continuous improvement (Kaizen), waste elimination, lean systems, and sustainable entrepreneurship—applied to low-cost, high-efficiency irrigation design.</p>
+        </figcaption>
+      </figure>
+
+      <!-- P13 -->
+      <figure class="photo-card p13">
+        <div class="card-ribbon"><span>P13 · University Endorsement</span><span>Technology Transfer Office</span></div>
+        <div class="inner-frame">
+          <img src="images/P13.jpg" alt="Official letter of recommendation from Jigjiga University Technology Transfer Office recognizing water scarcity project proposal">
+        </div>
+        <figcaption class="photo-caption">
+          <strong>Jigjiga University Letter of Recommendation &amp; Proposal Recognition</strong>
+          <p>Official letter (Ref. JJU/RPTTD/TT/5/15, 13 September 2023) from Jigjiga University Technology Transfer Office confirming the applicant’s competitive project proposal for technological solutions to water scarcity in the Somali regional state of Ethiopia.</p>
+        </figcaption>
+      </figure>
+
+    </main>
+
+    <!-- ===== SECTION 4: FOOTER ===== -->
+    <footer class="portfolio-footer">
+      <p><strong>Applicant:</strong> Engr. Zedagim Tesfaye Tantu · Water Resource &amp; Irrigation Engineering · Jigjiga University</p>
+      <p><strong>Context Note on Personal &amp; International Photos:</strong> Photographs showing British Embassy / UK Home Office trainers and regional East African facilitators are included solely to document verified international professional training, cross-cultural stakeholder collaboration, and humanitarian interview certification.</p>
+      <p>Prepared for International Scholarship &amp; NGO Applications (Erasmus Mundus · DAAD · USA Scholarships) · 2025</p>
+    </footer>
+
+  </div>
 
 </body>
 </html>
